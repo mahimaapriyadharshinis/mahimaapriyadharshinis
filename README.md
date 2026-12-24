@@ -189,7 +189,7 @@ func_hire:
 
 <br>
 
-**0 errors. 1 intern recommended.** — [mahimaapriyadharshinis@gmail.com](mailto:mahimaapriyadharshinis@gmail.com)
+**0 errors. 1 intern recommended.** — [mahimaapriyadharshinis@gmail.com](mailto:mahimaapriyadharshinis@gmail.com) <img src="assets/smiley.svg" width="22" height="22" align="absmiddle" alt="Winking pixel smiley">
 
 <br>
 

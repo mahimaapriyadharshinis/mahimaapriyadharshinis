@@ -136,28 +136,33 @@ def svg(name, w, h, title, body, css="", bg=WHITE):
 
 
 # ---------------------------------------------------------------------------
-# HERO: minimal light pixelated banner (name + retro pixel computer sprite)
+# HERO: minimal light pixelated banner (name + cool pixel shades bot sprite)
 # ---------------------------------------------------------------------------
-MONITOR_SPRITE = [
-    "..##################..",
-    ".#LLLLLLLLLLLLLLLLLL#.",
-    ".#L################L#.",
-    ".#L#WWWWWWWWWWWWWW#L#.",
-    ".#L#WWWWWWWWWWWWWW#L#.",
-    ".#L#WWGGGGWWWWWOWW#L#.",
-    ".#L#WWWWWWWWWWWWWW#L#.",
-    ".#L#WWGGGGGGGWWWWW#L#.",
-    ".#L#WWWWWWWWWWWWWW#L#.",
-    ".#L#WWWWWWWWWWWWWW#L#.",
-    ".#L################L#.",
-    ".#LLLLLLLLLLLLLLLLOO#.",
-    "..##################..",
-    "........######........",
-    "......##########......",
-    "....##############....",
-    "...#G#G#G#G#G#G#G##...",
-    "..##################..",
+# Exact 25-col symmetric pixel mascot wearing sleek pixel sunglasses
+COOL_SPRITE = [
+    "...........OOO...........",  # 0
+    "...........OOO...........",  # 1
+    "............#............",  # 2
+    "............#............",  # 3
+    "......#############......",  # 4
+    ".....#WWWWWWWWWWWWW#.....",  # 5
+    "....#WWWWWWWWWWWWWWL#....",  # 6
+    "....#WWWWWWWWWWWWWWL#....",  # 7
+    "..##G###############G##..",  # 8
+    ".#GG##W#####W#####W##GG#.",  # 9
+    ".#GG###W###WWW###W###GG#.",  # 10
+    ".#GG#######WWW#######GG#.",  # 11
+    "..##G#####WWWWW#####G##..",  # 12
+    "....#WWWWWWWWWWWWWWL#....",  # 13
+    "....#WWWWWWWWWWWWWWL#....",  # 14
+    "....#WWWW#WWWWW#WWWL#....",  # 15
+    ".....#WWWW#####WWWW#.....",  # 16
+    "......#############......",  # 17
+    ".........#WWWWW#.........",  # 18
+    ".......##WWOOOWW##.......",  # 19
+    "......#WWWWWWWWWWW#......",  # 20
 ]
+assert all(len(r) == 25 for r in COOL_SPRITE), [len(r) for r in COOL_SPRITE]
 PAL = {
     "#": BLACK,
     "L": GREY_LIGHT,
@@ -166,7 +171,7 @@ PAL = {
     "O": ORANGE,
 }
 
-SP_X, SP_Y, SP_PX = 716, 66, 10
+SP_X, SP_Y, SP_PX = 708, 54, 9
 hero_body = (
     # Hard pixel drop shadow (solid white outer pad ensures shadow shows in GitHub Dark Mode)
     f'<rect x="12" y="12" width="980" height="278" fill="{BLACK}"/>'
@@ -189,20 +194,26 @@ hero_body = (
     + f'<text x="48" y="250" font-family="{MONO}" font-size="17" fill="{GREY_DARK}">projects &amp; skills</text>'
     # Subtle pixel divider between text and sprite
     + f'<line x1="656" y1="60" x2="656" y2="264" stroke="{GREY_LIGHT}" stroke-width="2" stroke-dasharray="6 6"/>'
-    # Right retro pixel computer sprite + subtle animated blinking screen cursor
-    + pixel_sprite(MONITOR_SPRITE, SP_X, SP_Y, SP_PX, PAL)
-    + f'<rect class="blk" x="{SP_X + 12 * SP_PX}" y="{SP_Y + 7 * SP_PX}" width="{SP_PX}" height="{SP_PX}" fill="{ORANGE}"/>'
-    # Tiny decorative pixel dust squares around monitor
-    + f'<rect class="dot" x="690" y="100" width="8" height="8" fill="{ORANGE}"/>'
-    + f'<rect x="946" y="134" width="8" height="8" fill="{GREY_LIGHT}"/>'
-    + f'<rect x="938" y="88" width="6" height="6" fill="{BLACK}"/>'
+    # Crisp pixel shadow base plate beneath character
+    + f'<rect x="{SP_X + 5 * SP_PX}" y="{SP_Y + 21 * SP_PX + 8}" width="{15 * SP_PX}" height="6" fill="{GREY_LIGHT}"/>'
+    # Cool pixel bot wearing sunglasses (black, white, grey, orange)
+    + pixel_sprite(COOL_SPRITE, SP_X, SP_Y, SP_PX, PAL)
+    # Animated orange glint pixels & floating sparkle cross
+    + f'<rect class="blk" x="{SP_X + 11 * SP_PX}" y="{SP_Y}" width="{3 * SP_PX}" height="{2 * SP_PX}" fill="{WHITE}" fill-opacity="0.35"/>'
+    + f'<g class="dot">'
+    + f'<rect x="692" y="84" width="6" height="18" fill="{ORANGE}"/>'
+    + f'<rect x="686" y="90" width="18" height="6" fill="{ORANGE}"/>'
+    + "</g>"
+    + f'<rect x="944" y="138" width="8" height="8" fill="{BLACK}"/>'
+    + f'<rect x="936" y="96" width="8" height="8" fill="{GREY_LIGHT}"/>'
+    + f'<rect x="954" y="108" width="6" height="6" fill="{ORANGE}"/>'
 )
 
 hero_css = (
-    ".blk{animation:blink 1.2s steps(2,end) infinite}"
-    "@keyframes blink{0%{opacity:1}50%{opacity:0}}"
-    ".dot{animation:pop 2.4s steps(2,end) infinite}"
-    "@keyframes pop{0%{transform:translateY(0)}50%{transform:translateY(-8px)}}"
+    ".blk{animation:blink 1.4s steps(2,end) infinite}"
+    "@keyframes blink{0%{opacity:0}50%{opacity:1}}"
+    ".dot{animation:pop 2.2s steps(2,end) infinite}"
+    "@keyframes pop{0%{transform:translateY(0)}50%{transform:translateY(-6px)}}"
 )
 svg("hero", 1000, 300, "Mahimaa Priyadharshini — Projects and Skills", hero_body, hero_css)
 
@@ -355,6 +366,30 @@ compile_body = (
     f'<text x="{CW_B-26}" y="65" font-family="{MONO}" font-size="12.5" fill="{GREY}" text-anchor="end">open each stage below</text>'
 )
 svg("compile", CW_B, CH_B, "COMPILE.EXE — Parse Bench compiling hire_mahimaa.c", compile_body, bg=WHITE)
+
+# ---------------------------------------------------------------------------
+# INLINE PIXEL SMILEY (strictly black, white, orange — funny winking grin)
+# ---------------------------------------------------------------------------
+SMILEY_SPRITE = [
+    "....#######....",
+    "..##OOOOOOO##..",
+    ".#OOWOOOOOOOO#.",
+    ".#OWOOOOOOOOO#.",
+    "#OOOOOOOOOOOOO#",
+    "#OOO##OOOOOOOO#",
+    "#OOO##OO####OO#",
+    "#OOOOOOOOOOOOO#",
+    "#OO#OOOOOOO#OO#",
+    "#OOO#WWWWW#OOO#",
+    "#OOOO#####OOOO#",
+    ".#OOOOOOOOOOO#.",
+    ".#OOOOOOOOOOO#.",
+    "..##OOOOOOO##..",
+    "....#######....",
+]
+assert all(len(r) == 15 for r in SMILEY_SPRITE), "SMILEY_SPRITE rows must be 15 chars"
+smiley_body = pixel_sprite(SMILEY_SPRITE, 1, 1, 2, {"#": BLACK, "O": ORANGE, "W": WHITE})
+svg("smiley", 32, 32, "Winking orange pixel smiley", smiley_body, bg=None)
 
 # ---------------------------------------------------------------------------
 # PIXEL FOOTER DIVIDER (white background for dark-mode compatibility)
@@ -583,7 +618,7 @@ func_hire:
 
 <br>
 
-**0 errors. 1 intern recommended.** — [mahimaapriyadharshinis@gmail.com](mailto:mahimaapriyadharshinis@gmail.com)
+**0 errors. 1 intern recommended.** — [mahimaapriyadharshinis@gmail.com](mailto:mahimaapriyadharshinis@gmail.com) <img src="assets/smiley.svg" width="22" height="22" align="absmiddle" alt="Winking pixel smiley">
 
 <br>
 
