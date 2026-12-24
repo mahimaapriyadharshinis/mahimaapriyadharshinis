@@ -182,14 +182,14 @@ hero_body = (
     f'<rect x="38" y="14" width="12" height="12" fill="{BLACK}"/>'
     f'<rect x="58" y="14" width="12" height="12" fill="{GREY_LIGHT}"/>'
     f'<text x="970" y="25" font-family="{MONO}" font-size="13" fill="{GREY}" text-anchor="end">PROFILE.EXE</text>'
-    # Left pixel wordmark
-    + pixel_text("MAHIMAA", 46, 76, px=10, color=BLACK, gap=1, shadow=ORANGE, shadow_offset=(4, 4))
-    + pixel_text("PRIYADHARSHINI", 46, 166, px=5, color=GREY_DARK, gap=1)
+    # Left pixel wordmark (identical scale, color & orange shadow on both lines)
+    + pixel_text("MAHIMAA", 46, 74, px=7, color=BLACK, gap=1, shadow=ORANGE, shadow_offset=(3, 3))
+    + pixel_text("PRIYADHARSHINI", 46, 141, px=7, color=BLACK, gap=1, shadow=ORANGE, shadow_offset=(3, 3))
     # Crisp orange pixel rule + short minimal tagline
-    + f'<rect x="46" y="216" width="56" height="6" fill="{ORANGE}"/>'
-    + f'<rect x="110" y="216" width="12" height="6" fill="{BLACK}"/>'
-    + f'<rect x="130" y="216" width="6" height="6" fill="{GREY_LIGHT}"/>'
-    + f'<text x="46" y="252" font-family="{MONO}" font-size="17" fill="{GREY_DARK}">projects &amp; skills</text>'
+    + f'<rect x="46" y="212" width="56" height="6" fill="{ORANGE}"/>'
+    + f'<rect x="110" y="212" width="12" height="6" fill="{BLACK}"/>'
+    + f'<rect x="130" y="212" width="6" height="6" fill="{GREY_LIGHT}"/>'
+    + f'<text x="46" y="248" font-family="{MONO}" font-size="17" fill="{GREY_DARK}">projects &amp; skills</text>'
     # Subtle pixel divider between text and sprite
     + f'<line x1="656" y1="56" x2="656" y2="264" stroke="{GREY_LIGHT}" stroke-width="2" stroke-dasharray="6 6"/>'
     # Right retro pixel computer sprite + subtle animated blinking screen cursor
@@ -392,7 +392,6 @@ md = f'''<div align="center">
 
 {badge("LinkedIn", "111111", "https://linkedin.com/in/mahimaa-priyadharshini-b58b15363")}
 {badge("Email", "ff5c00", "mailto:mahimaapriyadharshinis@gmail.com")}
-{badge("LeetCode", "525252", "https://leetcode.com/u/monamonagasolina")}
 {badge("HaLeeCo_Live", "111111", "https://haleeco.onrender.com", "HaLeeCo live")}
 
 <br><br>

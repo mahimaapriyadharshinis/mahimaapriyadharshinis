@@ -6,7 +6,6 @@
 
 <a href="https://linkedin.com/in/mahimaa-priyadharshini-b58b15363"><img src="https://img.shields.io/badge/LinkedIn-111111?style=flat-square&logoColor=white" alt="LinkedIn"></a>
 <a href="mailto:mahimaapriyadharshinis@gmail.com"><img src="https://img.shields.io/badge/Email-ff5c00?style=flat-square&logoColor=white" alt="Email"></a>
-<a href="https://leetcode.com/u/monamonagasolina"><img src="https://img.shields.io/badge/LeetCode-525252?style=flat-square&logoColor=white" alt="LeetCode"></a>
 <a href="https://haleeco.onrender.com"><img src="https://img.shields.io/badge/HaLeeCo_Live-111111?style=flat-square&logoColor=white" alt="HaLeeCo live"></a>
 
 <br><br>
