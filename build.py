@@ -74,16 +74,12 @@ def pixel_text(text, x, y, px=5, color=BLACK, gap=1, shadow=None, shadow_offset=
     rects = []
     cx = x
     s = text.upper()
-    # Narrow advance slightly for '.' so metrics like 0.729 / 31.6% look tight & balanced
     if shadow and shadow_offset:
         sdx, sdy = shadow_offset
         rects.append(pixel_text(text, x + sdx, y + sdy, px, shadow, gap))
     for ch in s:
         glyph = FONT_5X7.get(ch, FONT_5X7[" "])
-        if ch == ".":
-            cols = (1, 2)
-        else:
-            cols = range(5)
+        cols = (1, 2) if ch == "." else range(5)
         for ry, row in enumerate(glyph):
             for rx_idx, col_i in enumerate(cols):
                 if row[col_i] == "#":
@@ -118,12 +114,15 @@ def pixel_sprite(rows, x, y, px, palette):
     return "".join(out)
 
 
-def svg(name, w, h, title, body, css=""):
+def svg(name, w, h, title, body, css="", bg=WHITE):
+    # Solid white background rect guarantees legibility on GitHub Dark Mode too
+    bg_rect = f'<rect width="100%" height="100%" fill="{bg}"/>' if bg else ""
     content = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
         f'viewBox="0 0 {w} {h}" shape-rendering="crispEdges" role="img" '
         f'aria-label="{html.escape(title, quote=True)}">'
         f"<title>{esc(title)}</title>"
+        f"{bg_rect}"
         f"<style>{css}@media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important}}}}</style>"
         "<defs>"
         '<pattern id="pxgrid" width="16" height="16" patternUnits="userSpaceOnUse">'
@@ -167,38 +166,36 @@ PAL = {
     "O": ORANGE,
 }
 
-# Blinking orange pixel block inside the monitor screen (x=8, y=5 in sprite grid)
-SP_X, SP_Y, SP_PX = 716, 62, 10
+SP_X, SP_Y, SP_PX = 716, 66, 10
 hero_body = (
-    # Hard pixel drop shadow
-    f'<rect x="8" y="8" width="988" height="284" fill="{BLACK}"/>'
-    # Crisp white card frame with subtle pixel graph paper grid
-    f'<rect x="2" y="2" width="988" height="284" fill="{WHITE}" stroke="{BLACK}" stroke-width="4"/>'
-    f'<rect x="4" y="4" width="984" height="280" fill="url(#pxgrid)"/>'
+    # Hard pixel drop shadow (solid white outer pad ensures shadow shows in GitHub Dark Mode)
+    f'<rect x="12" y="12" width="980" height="278" fill="{BLACK}"/>'
+    f'<rect x="6" y="6" width="980" height="278" fill="{WHITE}" stroke="{BLACK}" stroke-width="4"/>'
+    f'<rect x="8" y="8" width="976" height="274" fill="url(#pxgrid)"/>'
     # Top minimal title bar
-    f'<rect x="4" y="4" width="984" height="32" fill="{PAPER}"/>'
-    f'<line x1="2" y1="36" x2="990" y2="36" stroke="{BLACK}" stroke-width="3"/>'
-    f'<rect x="18" y="14" width="12" height="12" fill="{ORANGE}"/>'
-    f'<rect x="38" y="14" width="12" height="12" fill="{BLACK}"/>'
-    f'<rect x="58" y="14" width="12" height="12" fill="{GREY_LIGHT}"/>'
-    f'<text x="970" y="25" font-family="{MONO}" font-size="13" fill="{GREY}" text-anchor="end">PROFILE.EXE</text>'
+    f'<rect x="8" y="8" width="976" height="32" fill="{PAPER}"/>'
+    f'<line x1="6" y1="40" x2="986" y2="40" stroke="{BLACK}" stroke-width="3"/>'
+    f'<rect x="22" y="18" width="12" height="12" fill="{ORANGE}"/>'
+    f'<rect x="42" y="18" width="12" height="12" fill="{BLACK}"/>'
+    f'<rect x="62" y="18" width="12" height="12" fill="{GREY_LIGHT}"/>'
+    f'<text x="966" y="29" font-family="{MONO}" font-size="13" fill="{GREY}" text-anchor="end">PROFILE.EXE</text>'
     # Left pixel wordmark (identical scale, color & orange shadow on both lines)
-    + pixel_text("MAHIMAA", 46, 74, px=7, color=BLACK, gap=1, shadow=ORANGE, shadow_offset=(3, 3))
-    + pixel_text("PRIYADHARSHINI", 46, 141, px=7, color=BLACK, gap=1, shadow=ORANGE, shadow_offset=(3, 3))
+    + pixel_text("MAHIMAA", 48, 76, px=7, color=BLACK, gap=1, shadow=ORANGE, shadow_offset=(3, 3))
+    + pixel_text("PRIYADHARSHINI", 48, 143, px=7, color=BLACK, gap=1, shadow=ORANGE, shadow_offset=(3, 3))
     # Crisp orange pixel rule + short minimal tagline
-    + f'<rect x="46" y="212" width="56" height="6" fill="{ORANGE}"/>'
-    + f'<rect x="110" y="212" width="12" height="6" fill="{BLACK}"/>'
-    + f'<rect x="130" y="212" width="6" height="6" fill="{GREY_LIGHT}"/>'
-    + f'<text x="46" y="248" font-family="{MONO}" font-size="17" fill="{GREY_DARK}">projects &amp; skills</text>'
+    + f'<rect x="48" y="214" width="56" height="6" fill="{ORANGE}"/>'
+    + f'<rect x="112" y="214" width="12" height="6" fill="{BLACK}"/>'
+    + f'<rect x="132" y="214" width="6" height="6" fill="{GREY_LIGHT}"/>'
+    + f'<text x="48" y="250" font-family="{MONO}" font-size="17" fill="{GREY_DARK}">projects &amp; skills</text>'
     # Subtle pixel divider between text and sprite
-    + f'<line x1="656" y1="56" x2="656" y2="264" stroke="{GREY_LIGHT}" stroke-width="2" stroke-dasharray="6 6"/>'
+    + f'<line x1="656" y1="60" x2="656" y2="264" stroke="{GREY_LIGHT}" stroke-width="2" stroke-dasharray="6 6"/>'
     # Right retro pixel computer sprite + subtle animated blinking screen cursor
     + pixel_sprite(MONITOR_SPRITE, SP_X, SP_Y, SP_PX, PAL)
     + f'<rect class="blk" x="{SP_X + 12 * SP_PX}" y="{SP_Y + 7 * SP_PX}" width="{SP_PX}" height="{SP_PX}" fill="{ORANGE}"/>'
-    # Tiny decorative pixel dust squares around monitor (strictly grey/orange)
-    + f'<rect class="dot" x="690" y="96" width="8" height="8" fill="{ORANGE}"/>'
-    + f'<rect x="946" y="130" width="8" height="8" fill="{GREY_LIGHT}"/>'
-    + f'<rect x="938" y="84" width="6" height="6" fill="{BLACK}"/>'
+    # Tiny decorative pixel dust squares around monitor
+    + f'<rect class="dot" x="690" y="100" width="8" height="8" fill="{ORANGE}"/>'
+    + f'<rect x="946" y="134" width="8" height="8" fill="{GREY_LIGHT}"/>'
+    + f'<rect x="938" y="88" width="6" height="6" fill="{BLACK}"/>'
 )
 
 hero_css = (
@@ -207,73 +204,76 @@ hero_css = (
     ".dot{animation:pop 2.4s steps(2,end) infinite}"
     "@keyframes pop{0%{transform:translateY(0)}50%{transform:translateY(-8px)}}"
 )
-svg("hero", 1000, 296, "Mahimaa Priyadharshini — Projects and Skills", hero_body, hero_css)
+svg("hero", 1000, 300, "Mahimaa Priyadharshini — Projects and Skills", hero_body, hero_css)
+
 
 # ---------------------------------------------------------------------------
-# SECTION HEADERS (pixel font, ultra minimal, pure light theme)
+# SECTION HEADERS (solid white background so they stay crisp in GitHub Dark Mode!)
 # ---------------------------------------------------------------------------
 def make_section_header(filename, label, sublabel=""):
     pw = pixel_text_width(label, px=4, gap=1)
-    bar_x = 34 + pw + 20
+    bar_x = 46 + pw + 20
     sub = (
-        f'<text x="994" y="34" font-family="{MONO}" font-size="13" fill="{GREY}" text-anchor="end">{esc(sublabel)}</text>'
+        f'<text x="984" y="37" font-family="{MONO}" font-size="13" fill="{GREY}" text-anchor="end">{esc(sublabel)}</text>'
         if sublabel
         else ""
     )
-    line_end = 994 - (len(sublabel) * 9 + 16 if sublabel else 0)
+    line_end = 984 - (len(sublabel) * 9 + 16 if sublabel else 0)
     body = (
-        f'<rect x="2" y="14" width="18" height="18" fill="{ORANGE}"/>'
-        f'<rect x="6" y="18" width="10" height="10" fill="{BLACK}"/>'
-        + pixel_text(label, 34, 10, px=4, color=BLACK, gap=1)
-        + f'<line x1="{bar_x}" y1="24" x2="{line_end}" y2="24" stroke="{BLACK}" stroke-width="2" stroke-dasharray="8 6"/>'
+        f'<rect x="14" y="18" width="18" height="18" fill="{ORANGE}"/>'
+        f'<rect x="18" y="22" width="10" height="10" fill="{BLACK}"/>'
+        + pixel_text(label, 46, 13, px=4, color=BLACK, gap=1)
+        + f'<line x1="{bar_x}" y1="27" x2="{line_end}" y2="27" stroke="{BLACK}" stroke-width="2" stroke-dasharray="8 6"/>'
         + sub
     )
-    svg(filename, 1000, 48, label, body)
+    svg(filename, 1000, 54, label, body, bg=WHITE)
 
 
 make_section_header("sec_projects", "PROJECTS", "click card for code")
 make_section_header("sec_skills", "SKILLS", "languages · stack · tools")
 
 # ---------------------------------------------------------------------------
-# PROJECT CARDS (8 clickable pixel cards in 2 columns, NO research paper mentions)
+# FEATURED PROJECT CARDS (4 strongest projects in a focused 2x2 grid)
 # ---------------------------------------------------------------------------
-cards = [
-    ("repomind", "RepoMind", "0.729", "Recall@8 with hybrid search", "Code Q&A that cites lines or refuses", "Python · FastAPI · Qdrant"),
-    ("haleeco", "HaLeeCo", "50+", "automated tests", "Coding problems become SM-2 flashcards", "React · TypeScript · Express"),
-    ("llm", "GPT from scratch", "2.04", "val loss with RoPE, from 2.84", "A transformer built layer by layer", "Python · PyTorch"),
-    ("parse", "Parse Bench", "0", "external libraries", "C-like compiler down to x86-64", "C99 · x86-64 · 65 tests"),
-    ("apple", "Apple Picker", "19/20", "simulated picks", "UR5e arm with a five-finger hand", "ROS 2 · Gazebo · Python"),
-    ("care", "CARESync", "31.6%", "fewer messages in simulation", "Urgency-based hospital sync (team)", "Python · FastAPI · SDN"),
-    ("scent", "AI Scent Advisor", "9", "node LangGraph pipeline", "Fragrance advice, Tamil and Hindi", "Django REST · MongoDB · Sarvam AI"),
-    ("saree", "Saree Chatbot", "13K+", "records searchable", "Ask for sarees in plain language", "n8n · Gemini API · JavaScript"),
+featured_cards = [
+    ("repomind", "RepoMind", "0.729", "Recall@8 (0.589 BM25 -> hybrid)", "Code Q&A that cites lines or refuses", "Python · FastAPI · Qdrant", "RepoMind"),
+    ("haleeco", "HaLeeCo", "50+", "automated tests", "Coding problems become SM-2 flashcards", "React · TypeScript · Express", "Super-HaLeeCo"),
+    ("parse", "Parse Bench", "65", "automated tests", "C-like compiler down to x86-64", "C99 · x86-64 · 0 external libs", "Parse_Bench"),
+    ("llm", "GPT from scratch", "2.04", "val loss with RoPE, from 2.84", "A transformer built layer by layer", "Python · PyTorch", "Llm_M"),
 ]
 
-CW, CH = 496, 224
-for i, (n, name, metric, lab, desc, stack) in enumerate(cards):
-    is_orange = i % 4 in (0, 3)
+# Remaining 4 projects listed cleanly as scannable one-line links (no paper/research mention)
+other_projects = [
+    ("Apple Picker", "ur_gz_apple_gripper", "UR5e arm with a five-finger hand", "19/20 simulated picks", "ROS 2 · Gazebo · Python"),
+    ("CARESync", "caresync", "urgency-based hospital sync (team)", "31.6% fewer messages", "Python · FastAPI · SDN"),
+    ("AI Scent Advisor", "AI-fragrance-advisor", "fragrance advice, Tamil + Hindi input", "9-node LangGraph", "Django REST · MongoDB · Sarvam AI"),
+    ("Saree Chatbot", "saree-chatbot", "plain-language saree search", "13k+ records", "n8n · Gemini API · JavaScript"),
+]
+
+CW, CH = 500, 228
+for i, (n, name, metric, lab, desc, stack, _repo) in enumerate(featured_cards):
+    is_orange = i in (0, 3)
     accent = ORANGE if is_orange else BLACK
-    tag_fill = ORANGE if is_orange else BLACK
     idx = f"{i+1:02d}"
     card_body = (
-        # Crisp hard pixel drop shadow (zero blur!)
-        f'<rect x="6" y="6" width="{CW-8}" height="{CH-8}" fill="{BLACK}"/>'
-        # Pure white card body with faint square pixel grid
-        f'<rect x="1.5" y="1.5" width="{CW-9}" height="{CH-9}" fill="{WHITE}" stroke="{BLACK}" stroke-width="3"/>'
-        f'<rect x="3" y="3" width="{CW-12}" height="{CH-12}" fill="url(#pxgrid)"/>'
+        # Crisp hard pixel drop shadow inside white backing so it pops on dark & light mode
+        f'<rect x="9" y="9" width="{CW-15}" height="{CH-15}" fill="{BLACK}"/>'
+        f'<rect x="4" y="4" width="{CW-15}" height="{CH-15}" fill="{WHITE}" stroke="{BLACK}" stroke-width="3"/>'
+        f'<rect x="5.5" y="5.5" width="{CW-18}" height="{CH-18}" fill="url(#pxgrid)"/>'
         # Classic pixel titlebar
-        f'<rect x="3" y="3" width="{CW-12}" height="36" fill="{PAPER}"/>'
-        f'<line x1="2" y1="39" x2="{CW-8}" y2="39" stroke="{BLACK}" stroke-width="2.5"/>'
-        f'<rect x="16" y="15" width="12" height="12" fill="{tag_fill}"/>'
-        f'<text x="38" y="27" font-family="{MONO}" font-size="18" font-weight="700" fill="{BLACK}">{esc(name)}</text>'
-        f'<text x="{CW-24}" y="26" font-family="{MONO}" font-size="14" font-weight="700" fill="{GREY}" text-anchor="end">{idx} -&gt;</text>'
+        f'<rect x="5.5" y="5.5" width="{CW-18}" height="36" fill="{PAPER}"/>'
+        f'<line x1="4" y1="41.5" x2="{CW-11}" y2="41.5" stroke="{BLACK}" stroke-width="2.5"/>'
+        f'<rect x="18" y="17" width="12" height="12" fill="{accent}"/>'
+        f'<text x="40" y="29" font-family="{MONO}" font-size="18" font-weight="700" fill="{BLACK}">{esc(name)}</text>'
+        f'<text x="{CW-24}" y="28" font-family="{MONO}" font-size="14" font-weight="700" fill="{GREY}" text-anchor="end">{idx} -&gt;</text>'
         # Crisp bitmap pixel-font BIG metric
-        + pixel_text(metric, 22, 62, px=6, color=accent, gap=1)
-        + f'<text x="22" y="128" font-family="{MONO}" font-size="14.5" fill="{GREY}">{esc(lab)}</text>'
+        + pixel_text(metric, 24, 65, px=6, color=accent, gap=1)
+        + f'<text x="24" y="131" font-family="{MONO}" font-size="14.5" fill="{GREY}">{esc(lab)}</text>'
         # Hairline pixel rule
-        + f'<line x1="22" y1="146" x2="{CW-30}" y2="146" stroke="{GREY_LIGHT}" stroke-width="2" stroke-dasharray="4 4"/>'
+        + f'<line x1="24" y1="149" x2="{CW-30}" y2="149" stroke="{GREY_LIGHT}" stroke-width="2" stroke-dasharray="4 4"/>'
         # Description & stack
-        + f'<text x="22" y="172" font-family="{MONO}" font-size="16" fill="{BLACK}">{esc(desc)}</text>'
-        + f'<text x="22" y="199" font-family="{MONO}" font-size="13.5" font-weight="700" fill="{ORANGE if not is_orange else GREY_DARK}">{esc(stack)}</text>'
+        + f'<text x="24" y="175" font-family="{MONO}" font-size="16" fill="{BLACK}">{esc(desc)}</text>'
+        + f'<text x="24" y="202" font-family="{MONO}" font-size="13.5" font-weight="700" fill="{ORANGE if not is_orange else GREY_DARK}">{esc(stack)}</text>'
     )
     svg(
         n,
@@ -281,10 +281,17 @@ for i, (n, name, metric, lab, desc, stack) in enumerate(cards):
         CH,
         f"{name}: {desc}. {metric} {lab}. Stack: {stack}.",
         card_body,
+        bg=WHITE,
     )
 
+# Clean up SVGs for projects moved to one-line links + obsolete files
+for old_svg in ("apple", "care", "scent", "saree", "about"):
+    path = os.path.join("assets", f"{old_svg}.svg")
+    if os.path.exists(path):
+        os.remove(path)
+
 # ---------------------------------------------------------------------------
-# SKILLS PANEL (pure light pixelated chips, strictly black/white/grey/orange)
+# SKILLS PANEL (pure light pixelated chips, solid white background)
 # ---------------------------------------------------------------------------
 skill_groups = [
     ("LANGUAGES", ["Java", "Python", "C", "C++", "JavaScript", "TypeScript", "SQL", "HTML", "CSS"]),
@@ -293,78 +300,59 @@ skill_groups = [
     ("TOOLS", ["Git", "GitHub", "Docker", "ROS 2", "Gazebo", "n8n", "Figma", "REST APIs"]),
 ]
 
-SW, SH = 1000, 294
+SW, SH = 1000, 298
 sbody = (
-    f'<rect x="6" y="6" width="{SW-8}" height="{SH-8}" fill="{BLACK}"/>'
-    f'<rect x="1.5" y="1.5" width="{SW-9}" height="{SH-9}" fill="{WHITE}" stroke="{BLACK}" stroke-width="3"/>'
-    f'<rect x="3" y="3" width="{SW-12}" height="{SH-12}" fill="url(#pxgrid)"/>'
-    f'<rect x="3" y="3" width="{SW-12}" height="34" fill="{PAPER}"/>'
-    f'<line x1="2" y1="37" x2="{SW-8}" y2="37" stroke="{BLACK}" stroke-width="2.5"/>'
-    f'<rect x="18" y="14" width="12" height="12" fill="{ORANGE}"/>'
-    f'<text x="40" y="26" font-family="{MONO}" font-size="14" font-weight="700" fill="{BLACK}">STACK.CFG</text>'
-    f'<text x="{SW-24}" y="25" font-family="{MONO}" font-size="12" fill="{GREY}" text-anchor="end">4 groups</text>'
+    f'<rect x="9" y="9" width="{SW-15}" height="{SH-15}" fill="{BLACK}"/>'
+    f'<rect x="4" y="4" width="{SW-15}" height="{SH-15}" fill="{WHITE}" stroke="{BLACK}" stroke-width="3"/>'
+    f'<rect x="5.5" y="5.5" width="{SW-18}" height="{SH-18}" fill="url(#pxgrid)"/>'
+    f'<rect x="5.5" y="5.5" width="{SW-18}" height="34" fill="{PAPER}"/>'
+    f'<line x1="4" y1="39.5" x2="{SW-11}" y2="39.5" stroke="{BLACK}" stroke-width="2.5"/>'
+    f'<rect x="20" y="16" width="12" height="12" fill="{ORANGE}"/>'
+    f'<text x="42" y="28" font-family="{MONO}" font-size="14" font-weight="700" fill="{BLACK}">STACK.CFG</text>'
+    f'<text x="{SW-26}" y="27" font-family="{MONO}" font-size="12" fill="{GREY}" text-anchor="end">4 groups</text>'
 )
 
-row_y = 62
+row_y = 64
 for gi, (cat, items) in enumerate(skill_groups):
     cat_dot = ORANGE if gi % 2 == 0 else BLACK
     sbody += (
-        f'<rect x="24" y="{row_y + 10}" width="8" height="8" fill="{cat_dot}"/>'
-        f'<text x="42" y="{row_y + 20}" font-family="{MONO}" font-size="13.5" font-weight="700" fill="{BLACK}">{cat}</text>'
+        f'<rect x="26" y="{row_y + 10}" width="8" height="8" fill="{cat_dot}"/>'
+        f'<text x="44" y="{row_y + 20}" font-family="{MONO}" font-size="13.5" font-weight="700" fill="{BLACK}">{cat}</text>'
     )
-    cx = 166
+    cx = 168
     for si, item in enumerate(items):
-        # Generous chip width so monospace never clips on any OS
         cw = max(52, round(len(item) * 9.2 + 24))
         fill = WHITE if (gi + si) % 2 == 0 else PAPER
-        chip_stroke = BLACK
-        pip = ""
         tx_x = cx + (cw // 2)
         sbody += (
             f'<rect x="{cx + 3}" y="{row_y + 3}" width="{cw}" height="30" fill="{GREY_LIGHT}"/>'
-            f'<rect x="{cx}" y="{row_y}" width="{cw}" height="30" fill="{fill}" stroke="{chip_stroke}" stroke-width="2"/>'
-            + pip
-            + f'<text x="{tx_x}" y="{row_y + 20}" font-family="{MONO}" font-size="13.5" font-weight="600" fill="{BLACK}" text-anchor="middle">{esc(item)}</text>'
+            f'<rect x="{cx}" y="{row_y}" width="{cw}" height="30" fill="{fill}" stroke="{BLACK}" stroke-width="2"/>'
+            f'<text x="{tx_x}" y="{row_y + 20}" font-family="{MONO}" font-size="13.5" font-weight="600" fill="{BLACK}" text-anchor="middle">{esc(item)}</text>'
         )
         cx += cw + 12
     if gi < len(skill_groups) - 1:
-        sbody += f'<line x1="24" y1="{row_y + 44}" x2="{SW - 30}" y2="{row_y + 44}" stroke="{GRID}" stroke-width="2"/>'
+        sbody += f'<line x1="26" y1="{row_y + 44}" x2="{SW - 32}" y2="{row_y + 44}" stroke="{GRID}" stroke-width="2"/>'
     row_y += 58
 
 skills_title = "Skills: " + "; ".join(f"{c}: {', '.join(xs)}" for c, xs in skill_groups)
-svg("skills", SW, SH, skills_title, sbody)
+svg("skills", SW, SH, skills_title, sbody, bg=WHITE)
 
 # ---------------------------------------------------------------------------
-# PIXEL FOOTER DIVIDER (pure black, grey, orange blocks)
+# PIXEL FOOTER DIVIDER (white background for dark-mode compatibility)
 # ---------------------------------------------------------------------------
 div_body = (
-    f'<rect x="0" y="7" width="460" height="2" fill="{GREY_LIGHT}"/>'
-    f'<rect x="468" y="4" width="8" height="8" fill="{BLACK}"/>'
-    f'<rect x="484" y="2" width="12" height="12" fill="{ORANGE}"/>'
-    f'<rect x="504" y="4" width="8" height="8" fill="{BLACK}"/>'
-    f'<rect x="520" y="7" width="480" height="2" fill="{GREY_LIGHT}"/>'
+    f'<rect x="12" y="11" width="448" height="2" fill="{GREY_LIGHT}"/>'
+    f'<rect x="468" y="8" width="8" height="8" fill="{BLACK}"/>'
+    f'<rect x="484" y="6" width="12" height="12" fill="{ORANGE}"/>'
+    f'<rect x="504" y="8" width="8" height="8" fill="{BLACK}"/>'
+    f'<rect x="520" y="11" width="468" height="2" fill="{GREY_LIGHT}"/>'
 )
-svg("divider", 1000, 16, "Pixel divider", div_body)
-
-# Remove obsolete dark-theme SVG if present
-obsolete = os.path.join("assets", "about.svg")
-if os.path.exists(obsolete):
-    os.remove(obsolete)
+svg("divider", 1000, 24, "Pixel divider", div_body, bg=WHITE)
 
 # ---------------------------------------------------------------------------
-# README.md — ultra-minimal, light pixel theme, ONLY projects & skills
+# README.md — focused 4 cards + 4 one-line links + skills
 # ---------------------------------------------------------------------------
 R = f"https://github.com/{U}"
-repos = [
-    "RepoMind",
-    "Super-HaLeeCo",
-    "Llm_M",
-    "Parse_Bench",
-    "ur_gz_apple_gripper",
-    "caresync",
-    "AI-fragrance-advisor",
-    "saree-chatbot",
-]
 
 img = lambda n, a, w="100%": f'<img src="assets/{n}.svg" width="{w}" alt="{html.escape(a, quote=True)}">'
 badge = (
@@ -376,13 +364,18 @@ badge = (
 )
 
 rows = []
-for i in range(0, len(cards), 2):
+for i in range(0, len(featured_cards), 2):
     row_html = []
-    for c, r in zip(cards[i : i + 2], repos[i : i + 2]):
+    for c in featured_cards[i : i + 2]:
         alt = f"{c[1]}: {c[4]}. {c[2]} {c[3]}"
-        row_html.append(f'<a href="{R}/{r}">{img(c[0], alt, "49%")}</a>')
+        row_html.append(f'<a href="{R}/{c[6]}">{img(c[0], alt, "49%")}</a>')
     rows.append(" ".join(row_html))
 grid = "\n".join(rows)
+
+more_lines = "\n".join(
+    f"- [**{name}**]({R}/{repo}) — {desc} · **{stat}** · `{stack}`"
+    for name, repo, desc, stat, stack in other_projects
+)
 
 md = f'''<div align="center">
 
@@ -400,7 +393,15 @@ md = f'''<div align="center">
 
 {grid}
 
-<br><br>
+</div>
+
+**More projects**
+
+{more_lines}
+
+<br>
+
+<div align="center">
 
 {img("sec_skills", "Skills")}
 
@@ -416,4 +417,4 @@ md = f'''<div align="center">
 with open("README.md", "w", encoding="utf-8") as f:
     f.write(md)
 
-print("Generated light pixelated SVGs and minimal README.md successfully.")
+print("Generated dark-mode-safe light pixelated SVGs and focused README.md successfully.")

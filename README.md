@@ -12,12 +12,21 @@
 
 <img src="assets/sec_projects.svg" width="100%" alt="Projects">
 
-<a href="https://github.com/mahimaapriyadharshinis/RepoMind"><img src="assets/repomind.svg" width="49%" alt="RepoMind: Code Q&amp;A that cites lines or refuses. 0.729 Recall@8 with hybrid search"></a> <a href="https://github.com/mahimaapriyadharshinis/Super-HaLeeCo"><img src="assets/haleeco.svg" width="49%" alt="HaLeeCo: Coding problems become SM-2 flashcards. 50+ automated tests"></a>
-<a href="https://github.com/mahimaapriyadharshinis/Llm_M"><img src="assets/llm.svg" width="49%" alt="GPT from scratch: A transformer built layer by layer. 2.04 val loss with RoPE, from 2.84"></a> <a href="https://github.com/mahimaapriyadharshinis/Parse_Bench"><img src="assets/parse.svg" width="49%" alt="Parse Bench: C-like compiler down to x86-64. 0 external libraries"></a>
-<a href="https://github.com/mahimaapriyadharshinis/ur_gz_apple_gripper"><img src="assets/apple.svg" width="49%" alt="Apple Picker: UR5e arm with a five-finger hand. 19/20 simulated picks"></a> <a href="https://github.com/mahimaapriyadharshinis/caresync"><img src="assets/care.svg" width="49%" alt="CARESync: Urgency-based hospital sync (team). 31.6% fewer messages in simulation"></a>
-<a href="https://github.com/mahimaapriyadharshinis/AI-fragrance-advisor"><img src="assets/scent.svg" width="49%" alt="AI Scent Advisor: Fragrance advice, Tamil and Hindi. 9 node LangGraph pipeline"></a> <a href="https://github.com/mahimaapriyadharshinis/saree-chatbot"><img src="assets/saree.svg" width="49%" alt="Saree Chatbot: Ask for sarees in plain language. 13K+ records searchable"></a>
+<a href="https://github.com/mahimaapriyadharshinis/RepoMind"><img src="assets/repomind.svg" width="49%" alt="RepoMind: Code Q&amp;A that cites lines or refuses. 0.729 Recall@8 (0.589 BM25 -&gt; hybrid)"></a> <a href="https://github.com/mahimaapriyadharshinis/Super-HaLeeCo"><img src="assets/haleeco.svg" width="49%" alt="HaLeeCo: Coding problems become SM-2 flashcards. 50+ automated tests"></a>
+<a href="https://github.com/mahimaapriyadharshinis/Parse_Bench"><img src="assets/parse.svg" width="49%" alt="Parse Bench: C-like compiler down to x86-64. 65 automated tests"></a> <a href="https://github.com/mahimaapriyadharshinis/Llm_M"><img src="assets/llm.svg" width="49%" alt="GPT from scratch: A transformer built layer by layer. 2.04 val loss with RoPE, from 2.84"></a>
 
-<br><br>
+</div>
+
+**More projects**
+
+- [**Apple Picker**](https://github.com/mahimaapriyadharshinis/ur_gz_apple_gripper) — UR5e arm with a five-finger hand · **19/20 simulated picks** · `ROS 2 · Gazebo · Python`
+- [**CARESync**](https://github.com/mahimaapriyadharshinis/caresync) — urgency-based hospital sync (team) · **31.6% fewer messages** · `Python · FastAPI · SDN`
+- [**AI Scent Advisor**](https://github.com/mahimaapriyadharshinis/AI-fragrance-advisor) — fragrance advice, Tamil + Hindi input · **9-node LangGraph** · `Django REST · MongoDB · Sarvam AI`
+- [**Saree Chatbot**](https://github.com/mahimaapriyadharshinis/saree-chatbot) — plain-language saree search · **13k+ records** · `n8n · Gemini API · JavaScript`
+
+<br>
+
+<div align="center">
 
 <img src="assets/sec_skills.svg" width="100%" alt="Skills">
 
