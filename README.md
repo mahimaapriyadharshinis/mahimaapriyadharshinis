@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="Mahimaa Priyadharshini — projects and skills">
+<img src="assets/hero.svg" width="100%" alt="S.Mahimaa Priyadharshini — projects and skills">
 
 <br>
 

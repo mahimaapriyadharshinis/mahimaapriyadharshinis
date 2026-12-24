@@ -205,7 +205,7 @@ hero_body = (
     f'<rect x="62" y="18" width="12" height="12" fill="{GREY_LIGHT}"/>'
     f'<text x="966" y="29" font-family="{MONO}" font-size="13" fill="{GREY}" text-anchor="end">PROFILE.EXE</text>'
     # Left pixel wordmark (identical scale, color & orange shadow on both lines)
-    + pixel_text("MAHIMAA", 48, 76, px=7, color=BLACK, gap=1, shadow=ORANGE, shadow_offset=(3, 3))
+    + pixel_text("S.MAHIMAA", 48, 76, px=7, color=BLACK, gap=1, shadow=ORANGE, shadow_offset=(3, 3))
     + pixel_text("PRIYADHARSHINI", 48, 143, px=7, color=BLACK, gap=1, shadow=ORANGE, shadow_offset=(3, 3))
     # Crisp orange pixel rule + short minimal tagline
     + f'<rect x="48" y="214" width="56" height="6" fill="{ORANGE}"/>'
@@ -228,7 +228,7 @@ hero_css = (
     ".dot{animation:pop 2.4s step-end infinite}"
     "@keyframes pop{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(-6px)}}"
 )
-svg("hero", 1000, 300, "Mahimaa Priyadharshini — Projects and Skills", hero_body, hero_css)
+svg("hero", 1000, 300, "S.Mahimaa Priyadharshini — Projects and Skills", hero_body, hero_css)
 
 
 # ---------------------------------------------------------------------------
@@ -446,7 +446,7 @@ more_lines = "\n".join(
 
 md = f'''<div align="center">
 
-{img("hero", "Mahimaa Priyadharshini — projects and skills")}
+{img("hero", "S.Mahimaa Priyadharshini — projects and skills")}
 
 <br>
 
