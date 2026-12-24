@@ -136,42 +136,62 @@ def svg(name, w, h, title, body, css="", bg=WHITE):
 
 
 # ---------------------------------------------------------------------------
-# HERO: minimal light pixelated banner (name + cool pixel shades bot sprite)
+# HERO: minimal light pixelated banner (name + sleek modern pixel laptop)
 # ---------------------------------------------------------------------------
-# Exact 25-col symmetric pixel mascot wearing sleek pixel sunglasses
-COOL_SPRITE = [
-    "...........OOO...........",  # 0
-    "...........OOO...........",  # 1
-    "............#............",  # 2
-    "............#............",  # 3
-    "......#############......",  # 4
-    ".....#WWWWWWWWWWWWW#.....",  # 5
-    "....#WWWWWWWWWWWWWWL#....",  # 6
-    "....#WWWWWWWWWWWWWWL#....",  # 7
-    "..##G###############G##..",  # 8
-    ".#GG##W#####W#####W##GG#.",  # 9
-    ".#GG###W###WWW###W###GG#.",  # 10
-    ".#GG#######WWW#######GG#.",  # 11
-    "..##G#####WWWWW#####G##..",  # 12
-    "....#WWWWWWWWWWWWWWL#....",  # 13
-    "....#WWWWWWWWWWWWWWL#....",  # 14
-    "....#WWWW#WWWWW#WWWL#....",  # 15
-    ".....#WWWW#####WWWW#.....",  # 16
-    "......#############......",  # 17
-    ".........#WWWWW#.........",  # 18
-    ".......##WWOOOWW##.......",  # 19
-    "......#WWWWWWWWWWW#......",  # 20
-]
-assert all(len(r) == 25 for r in COOL_SPRITE), [len(r) for r in COOL_SPRITE]
-PAL = {
-    "#": BLACK,
-    "L": GREY_LIGHT,
-    "G": GREY,
-    "W": WHITE,
-    "O": ORANGE,
-}
+def build_laptop(x, y):
+    # Centered inside right column (~272px wide, ~180px tall)
+    # Strictly #111111, #FFFFFF, greys, #FF5C00 — crisp pixel geometry
+    lid_x, lid_y, lid_w, lid_h = x + 24, y, 224, 144
+    scr_x, scr_y, scr_w, scr_h = lid_x + 12, lid_y + 14, lid_w - 24, lid_h - 24
+    base_x, base_y, base_w, base_h = x, lid_y + lid_h - 2, 272, 20
+    return (
+        # Crisp ground shadow strip beneath laptop
+        f'<rect x="{base_x + 10}" y="{base_y + base_h + 6}" width="{base_w - 12}" height="6" fill="{GREY_LIGHT}"/>'
+        # Hard offset pixel shadow behind lid
+        f'<rect x="{lid_x + 6}" y="{lid_y + 6}" width="{lid_w}" height="{lid_h}" fill="{GREY_LIGHT}"/>'
+        # Laptop lid (sleek thin black frame)
+        f'<rect x="{lid_x}" y="{lid_y}" width="{lid_w}" height="{lid_h}" fill="{BLACK}"/>'
+        # Tiny webcam lens dot centered in top bezel
+        f'<rect x="{lid_x + lid_w // 2 - 2}" y="{lid_y + 5}" width="4" height="4" fill="{GREY}"/>'
+        # Bright crisp screen with subtle pixel border
+        f'<rect x="{scr_x}" y="{scr_y}" width="{scr_w}" height="{scr_h}" fill="{WHITE}"/>'
+        # Mini window header bar inside screen (matches PROFILE.EXE / STACK.CFG)
+        f'<rect x="{scr_x}" y="{scr_y}" width="{scr_w}" height="18" fill="{PAPER}"/>'
+        f'<line x1="{scr_x}" y1="{scr_y + 18}" x2="{scr_x + scr_w}" y2="{scr_y + 18}" stroke="{BLACK}" stroke-width="2"/>'
+        f'<rect x="{scr_x + 8}" y="{scr_y + 6}" width="6" height="6" fill="{ORANGE}"/>'
+        f'<rect x="{scr_x + 18}" y="{scr_y + 6}" width="6" height="6" fill="{BLACK}"/>'
+        f'<rect x="{scr_x + 28}" y="{scr_y + 6}" width="6" height="6" fill="{GREY_LIGHT}"/>'
+        # Clean syntax-highlighted pixel code lines inside screen
+        f'<text x="{scr_x + 14}" y="{scr_y + 42}" font-family="{MONO}" font-size="11" font-weight="700" fill="{ORANGE}">&gt;_</text>'
+        f'<rect x="{scr_x + 34}" y="{scr_y + 34}" width="48" height="7" fill="{BLACK}"/>'
+        f'<rect x="{scr_x + 88}" y="{scr_y + 34}" width="32" height="7" fill="{GREY_LIGHT}"/>'
+        f'<rect x="{scr_x + 24}" y="{scr_y + 52}" width="36" height="7" fill="{ORANGE}"/>'
+        f'<rect x="{scr_x + 66}" y="{scr_y + 52}" width="64" height="7" fill="{GREY}"/>'
+        f'<rect x="{scr_x + 24}" y="{scr_y + 70}" width="58" height="7" fill="{GREY_LIGHT}"/>'
+        f'<rect x="{scr_x + 88}" y="{scr_y + 70}" width="26" height="7" fill="{BLACK}"/>'
+        f'<rect x="{scr_x + 14}" y="{scr_y + 88}" width="30" height="7" fill="{BLACK}"/>'
+        # Clean blinking orange block cursor in empty white space (no overlap!)
+        f'<rect class="blk" x="{scr_x + 52}" y="{scr_y + 86}" width="8" height="11" fill="{ORANGE}"/>'
+        # Minimal orange corner tag inside screen bottom-right
+        f'<rect x="{scr_x + scr_w - 46}" y="{scr_y + scr_h - 18}" width="36" height="10" fill="{PAPER}" stroke="{GREY_LIGHT}" stroke-width="1"/>'
+        f'<rect x="{scr_x + scr_w - 42}" y="{scr_y + scr_h - 15}" width="18" height="4" fill="{ORANGE}"/>'
+        f'<rect x="{scr_x + scr_w - 20}" y="{scr_y + scr_h - 15}" width="6" height="4" fill="{BLACK}"/>'
+        # Sleek laptop base / lower deck
+        f'<rect x="{base_x + 6}" y="{base_y + 6}" width="{base_w}" height="{base_h}" fill="{BLACK}"/>'
+        f'<rect x="{base_x}" y="{base_y}" width="{base_w}" height="{base_h}" fill="{WHITE}" stroke="{BLACK}" stroke-width="4"/>'
+        # Subtle grey lower shading band on laptop chassis
+        f'<rect x="{base_x + 4}" y="{base_y + 10}" width="{base_w - 8}" height="6" fill="{PAPER}"/>'
+        # Top-edge thumb notch cutout
+        f'<rect x="{base_x + base_w // 2 - 26}" y="{base_y + 2}" width="52" height="6" fill="{GREY_LIGHT}"/>'
+        f'<line x1="{base_x + base_w // 2 - 26}" y1="{base_y + 8}" x2="{base_x + base_w // 2 + 26}" y2="{base_y + 8}" stroke="{BLACK}" stroke-width="2"/>'
+        # Crisp orange power LED pixel on right side of front edge
+        f'<rect x="{base_x + base_w - 22}" y="{base_y + 8}" width="8" height="4" fill="{ORANGE}"/>'
+        # Stepped bottom feet corners for clean pixel silhouette
+        f'<rect x="{base_x + 12}" y="{base_y + base_h}" width="24" height="4" fill="{BLACK}"/>'
+        f'<rect x="{base_x + base_w - 36}" y="{base_y + base_h}" width="24" height="4" fill="{BLACK}"/>'
+    )
 
-SP_X, SP_Y, SP_PX = 708, 54, 9
+
 hero_body = (
     # Hard pixel drop shadow (solid white outer pad ensures shadow shows in GitHub Dark Mode)
     f'<rect x="12" y="12" width="980" height="278" fill="{BLACK}"/>'
@@ -192,28 +212,21 @@ hero_body = (
     + f'<rect x="112" y="214" width="12" height="6" fill="{BLACK}"/>'
     + f'<rect x="132" y="214" width="6" height="6" fill="{GREY_LIGHT}"/>'
     + f'<text x="48" y="250" font-family="{MONO}" font-size="17" fill="{GREY_DARK}">projects &amp; skills</text>'
-    # Subtle pixel divider between text and sprite
+    # Subtle pixel divider between text and laptop
     + f'<line x1="656" y1="60" x2="656" y2="264" stroke="{GREY_LIGHT}" stroke-width="2" stroke-dasharray="6 6"/>'
-    # Crisp pixel shadow base plate beneath character
-    + f'<rect x="{SP_X + 5 * SP_PX}" y="{SP_Y + 21 * SP_PX + 8}" width="{15 * SP_PX}" height="6" fill="{GREY_LIGHT}"/>'
-    # Cool pixel bot wearing sunglasses (black, white, grey, orange)
-    + pixel_sprite(COOL_SPRITE, SP_X, SP_Y, SP_PX, PAL)
-    # Animated orange glint pixels & floating sparkle cross
-    + f'<rect class="blk" x="{SP_X + 11 * SP_PX}" y="{SP_Y}" width="{3 * SP_PX}" height="{2 * SP_PX}" fill="{WHITE}" fill-opacity="0.35"/>'
-    + f'<g class="dot">'
-    + f'<rect x="692" y="84" width="6" height="18" fill="{ORANGE}"/>'
-    + f'<rect x="686" y="90" width="18" height="6" fill="{ORANGE}"/>'
-    + "</g>"
-    + f'<rect x="944" y="138" width="8" height="8" fill="{BLACK}"/>'
-    + f'<rect x="936" y="96" width="8" height="8" fill="{GREY_LIGHT}"/>'
-    + f'<rect x="954" y="108" width="6" height="6" fill="{ORANGE}"/>'
+    # Sleek pixel laptop illustration
+    + build_laptop(686, 76)
+    # Minimal floating accent squares
+    + f'<rect class="dot" x="682" y="88" width="8" height="8" fill="{ORANGE}"/>'
+    + f'<rect x="946" y="96" width="8" height="8" fill="{BLACK}"/>'
+    + f'<rect x="954" y="114" width="6" height="6" fill="{GREY_LIGHT}"/>'
 )
 
 hero_css = (
-    ".blk{animation:blink 1.4s steps(2,end) infinite}"
-    "@keyframes blink{0%{opacity:0}50%{opacity:1}}"
-    ".dot{animation:pop 2.2s steps(2,end) infinite}"
-    "@keyframes pop{0%{transform:translateY(0)}50%{transform:translateY(-6px)}}"
+    ".blk{animation:blink 1.1s step-end infinite}"
+    "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}"
+    ".dot{animation:pop 2.4s step-end infinite}"
+    "@keyframes pop{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(-6px)}}"
 )
 svg("hero", 1000, 300, "Mahimaa Priyadharshini — Projects and Skills", hero_body, hero_css)
 
